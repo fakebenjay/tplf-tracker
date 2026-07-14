@@ -77,6 +77,11 @@ y/n legend move to top?
   background-color: #EFF3F3
 }
 
+.tabbed-text {
+  white-space: pre-wrap; /* Keeps tabs from collapsing */
+  tab-size: 4;           /* Customizes tab width to 4 spaces */
+}
+
 .dek {
   display: block;
   padding: 3%;
@@ -354,6 +359,13 @@ input[type='checkbox'] {
   overflow: visible;
   float:right;
 }
+
+.candystripes {
+background: repeating-linear-gradient(315deg, #bfc9c9, #bfc9c9 4px, #fff 4px, #fff 8px);
+}
+
+
+
 
 .legend-gradient {
   width:45%;
