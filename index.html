@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results Table</title>
+  <link rel="stylesheet" href="https://static.law360news.com/201909/assets/authority-37ed4f3121b2aa2bd05ce55a0835c8aca33270e0fc31fabc49fc0455ab74680a.css" />
+
+  <link rel="stylesheet" href="https://assets.law360news.com/1420000/1420002/datatablesv2.min.css" />
+
+  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/d3.v5.min.js"></script>
+  <script src="https://assets.law360news.com/1602000/1602497/topojson.v2.min.js"></script>
+  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/d3-composite-projections.min.js"></script>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+  <!-- <script src="tooltipv3.js"></script> -->
+  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/textures.js"></script>
+
+
+  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/datatables.min.js"></script>
+  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/selectize.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" type="text/css" href="https://assets.law360news.com/1420000/1420002/selectize.css" />
+
+  <link rel="stylesheet" href="dt.css" />
+
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+  <div id="article-body">
+    <div class="maptable-holder">
+      <div class="d3-container" id="chart-1">
+        <!-- <div style="width:100%;height:6px;background-color:#132a43;display:block;"></div> -->
+        <div class="topline">
+          <div class="select-wrapper">
+            <div class="dropdown-wrapper">
+              <select placeholder="Select a state" class="state" name="state">
+              </select>
+              <span class='reset' id="reset-btn">Reset</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart">
+        </div>
+        <div class="firm-legend" style="padding-top:5px;">
+          <span style="background-color:rgba(27, 115, 101, 1);color:white;">
+            &nbsp;Substantial&nbsp;restrictions&nbsp;
+          </span>
+          <span style="background-color:#E1CE7A;color:black;">
+            &nbsp;Mixed&nbsp;bag&nbsp;
+          </span>
+          <span style="background-color:rgba(214, 104, 83, 1);color:white;">
+            &nbsp;Minor&nbsp;
+          </span>
+        </div>
+        <span style="width:100%;text-align:center;margin-top:10px;display:inline-block;">Email <a href="mailto:ryan.boysen@law360.com">Ryan Boysen</a> with tips on CROWN legislation around the United States.</span>
+      </div>
+      <div class="table360-wrap">
+        <table id="crown-table" class="table row-border">
+          <thead>
+            <tr>
+              <th>State/Territory</th>
+              <th>Bill</th>
+              <th>Status</th>
+              <th>Effect</th>
+              <th>At a glance</th>
+              <th>Highlights</th>
+            </tr>
+          </thead>
+
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <script type="text/javascript" src="launch.js" defer></script>
+  </div>
+
+
+</body>
+
+</html>
