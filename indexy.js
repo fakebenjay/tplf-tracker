@@ -120,8 +120,8 @@ var substantialTexture = textures
   .orientation('diagonal')
   .size(12)
   .strokeWidth(4)
-  .stroke('#1b7365')
-  .background('#eff3e3');
+  .stroke('#d66853')
+  .background('#eff3f3');
 
 var mixedTexture = textures
   .lines()
@@ -129,15 +129,15 @@ var mixedTexture = textures
   .size(12)
   .strokeWidth(4)
   .stroke('#e1ce7a')
-  .background('#eff3e3');
+  .background('#eff3f3');
 
 var minorTexture = textures
   .lines()
   .orientation('diagonal')
   .size(12)
   .strokeWidth(4)
-  .stroke('#d66853')
-  .background('#eff3e3');
+  .stroke('#1b7365')
+  .background('#eff3f3');
 
 svg.call(substantialTexture);
 svg.call(mixedTexture);
@@ -180,20 +180,20 @@ function mouseover() {
     .style('opacity', 1)
     .raise();
 
-  d3.selectAll(
-    '.' + event.target.classList[1].replaceAll('state-', 'small-label.')
-  )
-    .attr('fill', function () {
-      var rectFill = d3
-        .select('rect.' + event.target.classList[1])
-        .attr('fill')
-        .toUpperCase();
-      return rectFill === '#1B7365' || rectFill === '#D66853'
-        ? '#EFF3F3'
-        : '#292121';
-    })
-    .style('opacity', 1)
-    .raise();
+  // d3.selectAll(
+  //   '.' + event.target.classList[1].replaceAll('state-', 'small-label.')
+  // )
+  //   .attr('fill', function () {
+  //     var rectFill = d3
+  //       .select('rect.' + event.target.classList[1])
+  //       .attr('fill')
+  //       .toUpperCase();
+  //     return rectFill === '#1B7365' || rectFill === '#D66853'
+  //       ? '#EFF3F3'
+  //       : '#292121';
+  //   })
+  //   .style('opacity', 1)
+  //   .raise();
 
   d3.selectAll('text.state').raise();
 }
@@ -238,29 +238,28 @@ function mouseout() {
       return opacity;
     });
 
-  if (!!$selVal) {
-    d3.selectAll('.small-label').attr('fill', function () {
-      var rectClass = 'rect.state-' + this.classList[1];
-      return d3.select(rectClass).style('opacity') < 1 ||
-        d3.select(rectClass).attr('fill').toUpperCase() == '#E1CE7A'
-        ? '#292121'
-        : '#EFF3F3';
-    });
+  // if (!!$selVal) {
+  //   d3.selectAll('.small-label').attr('fill', function () {
+  //     var rectClass = 'rect.state-' + this.classList[1];
+  //     return d3.select(rectClass).style('opacity') < 1 ||
+  //       d3.select(rectClass).attr('fill').toUpperCase() == '#E1CE7A'
+  //       ? '#292121'
+  //       : '#292121';
+  //   });
 
-    if (
-      !event.target.classList[1].includes($selClass) ||
-      event.target.classList[1].includes('district-of-columbia') ||
-      event.target.attributes.fill.value.toUpperCase() === '#E1CE7A'
-    ) {
-      d3.selectAll(
-        `.small-label.${event.target.classList[1].replaceAll('state-', '')}`
-      ).attr('fill', '#292121');
-    } else {
-      d3.selectAll(
-        `.small-label.${event.target.classList[1].replaceAll('state-', '')}`
-      ).attr('fill', '#EFF3F3');
-    }
-  }
+  //   if (
+  //     !event.target.classList[1].includes($selClass) ||
+  //     event.target.attributes.fill.value.toUpperCase() === '#E1CE7A'
+  //   ) {
+  //     d3.selectAll(
+  //       `.small-label.${event.target.classList[1].replaceAll('state-', '')}`
+  //     ).attr('fill', '#292121');
+  //   } else {
+  //     d3.selectAll(
+  //       `.small-label.${event.target.classList[1].replaceAll('state-', '')}`
+  //     ).attr('fill', '#EFF3F3');
+  //   }
+  // }
 }
 
 function click() {
@@ -279,11 +278,11 @@ function colorifyTable(d) {
   let status = d[3];
 
   if (status.toLowerCase().includes('substantial')) {
-    return '#1b7365';
+    return '#d66853';
   } else if (status.toLowerCase().includes('mixed')) {
     return '#e1c37a';
   } else if (status.toLowerCase().includes('minor')) {
-    return '#d66853';
+    return '#1b7365';
   }
 }
 
@@ -295,11 +294,11 @@ function colorify(d) {
 
   if (d[3][keyV].toLowerCase().includes('enacted')) {
     if (status.toLowerCase().includes('substantial')) {
-      return '#1b7365';
+      return '#d66853';
     } else if (status.toLowerCase().includes('mixed')) {
       return '#e1c37a';
     } else if (status.toLowerCase().includes('minor')) {
-      return '#d66853';
+      return '#1b7365';
     }
   } else {
     if (status.toLowerCase().includes('substantial')) {
@@ -611,7 +610,31 @@ d3.json('district-courts.json').then(function (json) {
   var sortData = topojson
     .feature(json, json.objects.states)
     .features.sort((a, b) => {
-      return a.properties.ABBR - b.properties.ABBR;
+      var order = [
+        'MA',
+        'RI',
+        'CT',
+        'NJ',
+        'DE',
+        'MD',
+        'DC',
+        'PR',
+        'VI',
+        'GU',
+        'MP'
+      ];
+      if (
+        !order.includes(a.properties.ABBR) ||
+        !order.includes(b.properties.ABBR)
+      ) {
+        return 0;
+      } else if (
+        order.indexOf(a.properties.ABBR) > order.indexOf(b.properties.ABBR)
+      ) {
+        return 1;
+      } else {
+        return -1;
+      }
     });
 
   mapG
@@ -628,7 +651,7 @@ d3.json('district-courts.json').then(function (json) {
     .style('stroke-width', 0.1)
     .attr('stroke', '#292121')
     .attr('stroke-opacity', 1)
-    .attr('fill', 'none');
+    .attr('fill', '#eff3f3');
 
   var labelW = w / 15;
   var labelH = h / 15;
@@ -717,6 +740,9 @@ d3.json('district-courts.json').then(function (json) {
     })
     .attr('pointer-events', 'none')
     .attr('font-weight', '500')
+    .attr('stroke', 'white')
+    .attr('stroke-width', '3')
+    .style('paint-order', 'stroke fill')
 
     .attr('font-size', () => {
       return window.innerWidth < 768 ? '8pt' : '14pt';
@@ -747,9 +773,7 @@ d3.json('district-courts.json').then(function (json) {
     .attr('width', labelW)
     .attr('height', labelH)
     .attr('font-family', 'sans-serif')
-    .attr('fill', function (d) {
-      return '#292121';
-    });
+    .attr('fill', '#292121');
 
   mapG
     .append('path')
@@ -758,6 +782,8 @@ d3.json('district-courts.json').then(function (json) {
     .attr('class', 'states-mesh')
     .attr('stroke-width', '.3')
     .attr('stroke', '#292121')
+    // .attr('background-color', '#eff3f3')
+
     .attr('stroke-opacity', 1)
     .attr('fill', 'none');
 });

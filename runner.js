@@ -236,6 +236,7 @@ $(document).ready(function () {
     //   header: true,
     //   footer: true
     // },
+    order: [2, 'desc'],
     responsive: {
       breakpoints: [
         {
@@ -280,16 +281,17 @@ $(document).ready(function () {
       // }
     ],
     createdRow: function (row, data, dataIndex) {
-      if (data[0] === 'Washington, D.C.' || !data[0].includes(',')) {
-        $(row).addClass('statebold');
-      }
-
       // if (data[0] === 'Washington, D.C.' || !data[0].includes(',')) {
       //   for (let i = 0; i < 4; i++) {
 
       //   }
       // }
-
+      if (
+        data[2].trim().toLowerCase().includes('proposed') ||
+        data[2].trim().toLowerCase().includes('pending')
+      ) {
+        $(row).addClass('proposed');
+      }
       if (!data[4]) {
         $(row).addClass('no-propose');
       }
@@ -312,11 +314,11 @@ $(document).ready(function () {
       var tableColor = colorifyTable(data);
 
       if (tableColor.toUpperCase() === '#1B7365') {
-        $(row).addClass('law-ordinance');
+        $(row).addClass('minor');
       } else if (tableColor.toUpperCase() === '#D66853') {
-        $(row).addClass('proposed');
+        $(row).addClass('substantial');
       } else {
-        $(row).addClass('order');
+        $(row).addClass('mixed');
       }
     }
   });

@@ -22,8 +22,8 @@ function loadScript(url, callback) {
 }
 
 $(window).load(function () {
-  loadScript('indexz.js', function () {
-    loadScript('runnerz.js', function () {
+  loadScript('indexy.js', function () {
+    loadScript('runner.js', function () {
       return null;
     });
   });

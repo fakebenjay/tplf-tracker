@@ -29,7 +29,7 @@ y/n legend move to top?
 
 #crown-table_wrapper {
   font-size: 9pt;
-  background-color: #EFF3F3 !important;
+  /* background-color: white !important; */
 }
 
 .dataTables_wrapper .dataTables_filter {
@@ -74,7 +74,7 @@ y/n legend move to top?
   width: 100%;
   line-height: normal;
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #EFF3F3
+  /* background-color: #EFF3F3 */
 }
 
 .tabbed-text {
@@ -159,7 +159,7 @@ y/n legend move to top?
 .inactive {
   pointer-events: none;
   stroke-width: 0.1px !important;
-  display: none;
+  /* display: none; */
 }
 
 .clicked {
@@ -267,16 +267,16 @@ input[type='checkbox'] {
   background-color: white !important;
 }
 
-#crown-table tr.law-ordinance {
+#crown-table tr.minor {
   background-color: rgba(27,115,101, .3) !important;
 }
 
-#crown-table tr.proposed {
+#crown-table tr.substantial {
   background-color: rgba(214,104,83, .3) !important;
   /* color: white !important; */
 }
 
-#crown-table tr.order {
+#crown-table tr.mixed {
   background-color: rgba(225,206,122, .3) !important;
   /* color: white !important; */
 }
@@ -292,6 +292,10 @@ input[type='checkbox'] {
 #crown-table li[data-dt-column="4"] {
   display: none;
 } */
+
+/* tr.proposed td:nth-child(3) {background-color:white;} */
+tr.proposed {font-style:italic;}
+
 
 .dtr-details {
     text-align: left;
