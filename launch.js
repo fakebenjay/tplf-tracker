@@ -23,7 +23,7 @@ function loadScript(url, callback) {
 
 $(window).load(function () {
   loadScript('indexy.js', function () {
-    loadScript('runner.js', function () {
+    loadScript('runnerz.js', function () {
       return null;
     });
   });

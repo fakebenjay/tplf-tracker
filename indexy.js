@@ -150,6 +150,8 @@ svg.call(minorTexture);
 //   .attr('id', 'tooltip-1')
 
 var mapG = svg.append('g').attr('class', 'map-g');
+var rectG = svg.append('g').attr('class', 'rect-g');
+var textG = svg.append('g').attr('class', 'text-g');
 
 var mapScale = d3.scaleLinear().domain([0, 5]).range(['#EFF3F3', '#364559']);
 
@@ -233,7 +235,7 @@ function mouseout() {
       return width * coeff;
     })
     .style('opacity', function () {
-      var opacity = !$selVal || this.classList[1].includes($selClass) ? 1 : 0.1;
+      var opacity = !$selVal || this.classList[1].includes($selClass) ? 1 : 0.2;
 
       return opacity;
     });
@@ -485,7 +487,7 @@ function populateMap(data, $selVal) {
           } else if (recapitalize($selVal) === d[1][keyV]) {
             return 1;
           } else {
-            return 0.1;
+            return 0.2;
           }
         })
         .classed('inactive', function (d) {
@@ -610,31 +612,29 @@ d3.json('district-courts.json').then(function (json) {
   var sortData = topojson
     .feature(json, json.objects.states)
     .features.sort((a, b) => {
-      var order = [
-        'MA',
-        'RI',
-        'CT',
-        'NJ',
-        'DE',
-        'MD',
-        'DC',
-        'PR',
-        'VI',
-        'GU',
-        'MP'
-      ];
-      if (
-        !order.includes(a.properties.ABBR) ||
-        !order.includes(b.properties.ABBR)
-      ) {
-        return 0;
-      } else if (
-        order.indexOf(a.properties.ABBR) > order.indexOf(b.properties.ABBR)
-      ) {
-        return 1;
-      } else {
-        return -1;
-      }
+      // var order = [
+      //   'VT',
+      //   'NH',
+      //   'MA',
+      //   'RI',
+      //   'CT',
+      //   'NJ',
+      //   'DE',
+      //   'MD',
+      //   'DC',
+      //   'PR',
+      //   'VI',
+      //   'GU',
+      //   'MP'
+      // ];
+      var aComp = a.geometry.coordinates[0][0]
+        .map(d => d[1])
+        .sort((a, b) => b - a)[0];
+
+      var bComp = b.geometry.coordinates[0][0]
+        .map(d => d[1])
+        .sort((a, b) => b - a)[0];
+      return bComp - aComp;
     });
 
   mapG
@@ -660,10 +660,10 @@ d3.json('district-courts.json').then(function (json) {
   var rectCounterTerr = 0;
   var labelCounterTerr = 0;
 
-  var smallStates = ['MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC'];
+  var smallStates = ['VT', 'NH', 'MA', 'RI', 'CT', 'NJ', 'DE', 'MD', 'DC'];
   var smallTerr = ['PR', 'VI', 'GU', 'MP'];
 
-  svg
+  rectG
     .selectAll('rect')
     .data(sortData)
     .enter()
@@ -700,17 +700,27 @@ d3.json('district-courts.json').then(function (json) {
       var rectOffset = smallTerr.includes(distAbbr) ? 1 : 0;
       return w - labelW * 1.5 - labelW * rectOffset;
     })
+    .attr('pointer-events', 'all')
     .attr('width', labelW)
     .attr('height', labelH)
     .style('stroke-width', '0.1')
     .attr('stroke', '#000');
+  // .on('mouseover', function (d) {
+  //   debugger;
+  // })
+  // .on('mouseout', function (d) {
+  //   debugger;
+  // })
+  // .on('click', function (d) {
+  //   debugger;
+  // });
   // .on('click', click)
   // .on('mouseover', mouseover)
   // .on('mouseout', mouseout)
   // .on('mousemove', mousemove)
   // .on('mouseout', mouseout)
 
-  svg
+  textG
     .selectAll('text.small-label')
     .data(sortData)
     .enter()
@@ -738,14 +748,15 @@ d3.json('district-courts.json').then(function (json) {
               .replaceAll('.', '')} small-label`
           : 'invisible';
     })
-    .attr('pointer-events', 'none')
+    .style('pointer-events', 'none')
     .attr('font-weight', '500')
     .attr('stroke', 'white')
-    .attr('stroke-width', '3')
+    .attr('stroke-width', () => {
+      return window.innerWidth < 768 ? '2' : '3';
+    })
     .style('paint-order', 'stroke fill')
-
     .attr('font-size', () => {
-      return window.innerWidth < 768 ? '8pt' : '14pt';
+      return window.innerWidth < 768 ? '7pt' : '14pt';
     })
     .attr('x', d => {
       var distAbbr =

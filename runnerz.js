@@ -117,8 +117,14 @@ $(document).ready(function () {
       //       $sel.selectize.setValue('')
       //     }
       //   })
-      svg
-        .selectAll('.state, .citycircle')
+      mapG
+        .selectAll('path.state')
+        .on('mouseover', mouseover)
+        .on('mouseout', mouseout)
+        .on('click', click);
+
+      rectG
+        .selectAll('rect.state, text.state')
         .on('mouseover', mouseover)
         .on('mouseout', mouseout)
         .on('click', click);

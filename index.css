@@ -8,6 +8,7 @@ y/n legend move to top?
 #article-body {
   max-width: 1170px;
   margin: 0 auto
+  font-family: LatoWeb, Arial, Helvetica, sans-serif;
 }
 
 .chart {
@@ -295,7 +296,14 @@ input[type='checkbox'] {
 
 /* tr.proposed td:nth-child(3) {background-color:white;} */
 tr.proposed {font-style:italic;}
+tr.proposed td:nth-child(1) {font-style: normal !important;}
 
+#crown-table thead {text-align: left;}
+#crown-table {font-family: LatoWeb, Arial, Helvetica, sans-serif;}
+
+#crown-table .dtr-title::after {
+  content: ": ";
+}
 
 .dtr-details {
     text-align: left;
@@ -370,6 +378,12 @@ background: repeating-linear-gradient(315deg, #bfc9c9, #bfc9c9 4px, #fff 4px, #f
 
 
 
+svg text.state {
+  pointer-events: none !important;
+  -webkit-user-select: none;
+    user-select: none;}
+
+svg rect.state, svg path.state {cursor: pointer;}
 
 .legend-gradient {
   width:45%;
@@ -391,7 +405,11 @@ background: repeating-linear-gradient(315deg, #bfc9c9, #bfc9c9 4px, #fff 4px, #f
 .buttons-radio>span, .firm-legend>span {
   padding: .5%;
   display: inline-block;
-  border-radius: 5%;
+  /* border-radius: 5%; */
+  border:1px solid black;
+  -webkit-text-stroke: 2.5px white; /* Thickness and color of outline */
+  paint-order: stroke fill;
+  color:black;
 }
 
 .legend-active {
