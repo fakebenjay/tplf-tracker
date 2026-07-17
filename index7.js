@@ -112,8 +112,6 @@ var svg = d3
   .attr('viewBox', `0 0 ${w} ${h}`)
   .attr('preserveAspectRatio', 'xMaxYMid meet');
 
-d3.select('#reset-btn').on('click', reset);
-
 //textures
 var substantialTexture = textures
   .lines()
@@ -380,7 +378,10 @@ function populateDistricts(data) {
     }
     // }
   });
+
   selectizeify('state');
+
+  d3.select('#reset-btn').on('click', reset);
 }
 
 function populateMap(data, $selVal) {
@@ -564,13 +565,9 @@ function populateDataTable(data) {
     let bill;
 
     if (!!billName) {
-      bill = !!billLink
-        ? `<a href='${billLink}' target='_blank'>${billNum}</a><br/><small>${billName}</small>`
-        : `${billNum}<br/><small>${billName}</small>`;
+      bill = `${billNum}<br/><small>${billName}</small>`;
     } else {
-      bill = !!billLink
-        ? `<a href='${billLink}' target='_blank'>${billNum}</a>`
-        : billNum;
+      bill = billNum;
     }
 
     let status = dataset[i][keyC][3][keyV];
@@ -608,7 +605,10 @@ function populateDataTable(data) {
   }
 }
 
-d3.json('district-courts.json').then(function (json) {
+d3.json(
+  'https://assets.law360news.com/2501000/2501351/district-courts.json'
+  // 'district-courts.json'
+).then(function (json) {
   var sortData = topojson
     .feature(json, json.objects.states)
     .features.sort((a, b) => {

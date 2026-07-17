@@ -1,3 +1,9 @@
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
 function loadScript(url, callback) {
   var script = document.createElement('script');
   script.type = 'text/javascript';
@@ -22,9 +28,19 @@ function loadScript(url, callback) {
 }
 
 $(window).load(function () {
-  loadScript('indexy.js', function () {
-    loadScript('runnerz.js', function () {
-      return null;
-    });
-  });
+  loadScript(
+    'https://assets.law360news.com/2501000/2501351/index7.js',
+    // 'index7.js',
+
+    function () {
+      loadScript(
+        'https://assets.law360news.com/2501000/2501351/runner7.js',
+        // 'runner7.js',
+
+        function () {
+          return null;
+        }
+      );
+    }
+  );
 });

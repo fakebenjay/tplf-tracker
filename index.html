@@ -5,9 +5,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Results Table</title>
-  <link rel="stylesheet" href="https://static.law360news.com/201909/assets/authority-37ed4f3121b2aa2bd05ce55a0835c8aca33270e0fc31fabc49fc0455ab74680a.css" />
+  <link rel="stylesheet" href="https://static.law360news.com/assets/pulse-a4e090329a4b57912ce241bd3cba0bfd3d48cccc29bbf4889e0617bb61196c81.css" />
 
-  <link rel="stylesheet" href="https://assets.law360news.com/1420000/1420002/datatablesv2.min.css" />
+  <!-- <link rel="stylesheet" href="https://assets.law360news.com/1420000/1420002/datatablesv2.min.css" /> -->
+  <!-- <link rel="stylesheet" href="https://assets.law360news.com/1420000/1420002/selectize.css"> -->
 
   <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/d3.v5.min.js"></script>
   <script src="https://assets.law360news.com/1602000/1602497/topojson.v2.min.js"></script>
@@ -18,13 +19,14 @@
   <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/textures.js"></script>
 
 
-  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/datatables.min.js"></script>
-  <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/selectize.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+  <!-- <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/datatables.min.js"></script> -->
+<script type="text/javascript" src="https://assets.law360news.com/2446000/2446927/datatables.min.js" defer></script>
+  <!-- <script type="text/javascript" src="https://assets.law360news.com/1602000/1602497/selectize.min.js"></script> -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script> -->
 
-  <link rel="stylesheet" type="text/css" href="https://assets.law360news.com/1420000/1420002/selectize.css" />
+  <!-- <link rel="stylesheet" type="text/css" href="https://assets.law360news.com/1420000/1420002/selectize.css" /> -->
 
-  <link rel="stylesheet" href="dt.css" />
+  <!-- <link   rel="stylesheet" href="dt.css" /> -->
 
   <link rel="stylesheet" href="index.css" />
 </head>
@@ -32,62 +34,78 @@
 <body>
   <div id="article-body">
     <div class="maptable-holder">
+      <hr class="blue-line" />
+      <p class="hed"><strong>State Legislation Governing Commercial Litigation Funding</strong></p>
+      <p class="dek">In the past few years, many states have introduced legislation to regulate commercial litigation funding, which mostly consists of nonrecourse funding to attorneys handling high-dollar business disputes like breach of contract and intellectual property cases. Here, Law360 Pulse spotlights the enacted laws and proposed bills facing the industry. </p>
+
       <div class="d3-container" id="chart-1">
         <!-- <div style="width:100%;height:6px;background-color:#132a43;display:block;"></div> -->
-        <div class="topline">
+        <!-- <div class="topline">
           <div class="select-wrapper">
             <div class="dropdown-wrapper">
-              <select placeholder="Select a state" class="state" name="state">
-              </select>
-              <span class='reset' id="reset-btn">Reset</span>
+              <select placeholder='Select a state' class='state' name='state'></select>
             </div>
           </div>
-        </div>
+        </div> -->
         <div class="chart">
         </div>
-        <div class="firm-legend" style="padding-top:5px;">
-          <strong>Effect</strong>
-          <span style="background-color:rgba(214, 104, 83, 1);">
-            &nbsp;Substantial&nbsp;restrictions&nbsp;
-          </span>
-          <span style="background-color:#E1CE7A;">
-            &nbsp;Mixed&nbsp;bag&nbsp;
-          </span>
-          <span style="background-color:rgba(27, 115, 101, 1);">
-            &nbsp;Minor&nbsp;
-          </span>
-        </div>
-        <div class="firm-legend" style="padding-top:5px;">
-          <strong>Status</strong>
-          <span style="background-color:#bfc9c9;">
-            &nbsp;Enacted&nbsp;law&nbsp;
-          </span>
-          <span class="candystripes">
-            &nbsp;Proposed&nbsp;bill&nbsp;
-          </span>
-        </div>
-        <span style="width:100%;text-align:center;margin-top:10px;display:inline-block;">Email <a href="mailto:ryan.boysen@law360.com">Ryan Boysen</a> with tips on third-party litigation funding legislation around the United States.</span>
+        <div class="firm-legend" style="padding-top:5px;"><span class="desktop-only">Click</span><span class="mobile-only">Tap</span> on a state to learn more about its bills and laws.</div>
+
+          <div class="legend-holder">
+            <div class="firm-legend" style="padding-top:5px;">
+              <strong>Effect</strong>
+              <span style="background-color:rgba(214, 104, 83, 1);color:white;">
+                &nbsp;Substantial&nbsp;restrictions&nbsp;
+              </span>
+              <span style="background-color:#E1CE7A;color:black;">
+                &nbsp;Mixed&nbsp;bag&nbsp;
+              </span>
+              <span style="background-color:rgba(27, 115, 101, 1);color:white;">
+                &nbsp;Minor&nbsp;
+              </span>
+            </div>
+            <div class="firm-legend" style="padding-top:5px;color:black;">
+              <strong>Status</strong>
+              <span style="background-color:#bfc9c9;">
+                &nbsp;Enacted&nbsp;law&nbsp;
+              </span>
+              <span class="candystripes" style="-webkit-text-stroke: 2.5px white;paint-order: stroke fill;">
+                &nbsp;Proposed&nbsp;bill&nbsp;
+              </span>
+            </div>
+          </div>
+          <div class="button-holder"><span class='reset' id='reset-btn'>Reset</span></div>
+
+
       </div>
       <div class="table360-wrap">
-        <table id="crown-table" class="table row-border">
-          <thead>
-            <tr>
-              <th>State/Territory</th>
-              <th>Bill</th>
-              <th>Status</th>
-              <th>Effect</th>
-              <th>At a glance</th>
-              <th>Highlights</th>
-            </tr>
-          </thead>
-
-          <tbody>
-          </tbody>
-        </table>
+        <!-- <table id='crown-table' class='table row-border'><thead><tr><th>State/Territory</th><th>Bill</th><th>Status</th><th>Effect</th><th>At a glance</th><th>Highlights</th></tr></thead><tbody></tbody></table> -->
       </div>
-    </div>
+      <div class="terms">
+<div style="padding-bottom:20px;border-bottom:1px solid #BFC9C9 !important;">
+<div class="hed" style="margin-bottom:10px;"><strong>Terms to know</strong></div>
+
+<ul style="margin:0;list-style-position:inside;">
+	<li><strong>MSO</strong>: Managed services organization, a type of structure that allows outside investors like private equity funds to indirectly partner with law firms. More info <a href="https://www.law360.com/pulse/articles/2469238/private-equity-mso-deals-heating-up-in-legal-industry">here</a>.</li>
+	<li><strong>ABS</strong>: Alternative business structure, an entity that allows nonlawyers to invest directly in law firms. More info <a href="https://www.law360.com/pulse/articles/2481313/how-ariz-law-firm-experiment-created-a-new-kind-of-lawyer">here</a>.</li>
+	<li><strong>In camera</strong>: A practice in which a judge examines documents, but does not necessarily share them with other parties in a lawsuit.</li>
+	<li><strong>Champerty</strong>: An ancient legal principle that bans third parties from financing lawsuits.</li>
+</ul>
+</div>
+
+<div style="padding:20px 0;border-bottom:1px solid #BFC9C9 !important;"><small><strong>Notes</strong>: Law360 Pulse has divided these laws into three categories: <em>Minor</em>, <em>Mixed bag</em> and <em>Substantial restrictions</em>. These categories are useful, but ultimately artificial, and may not entirely reflect the nuances of each bill in each state. The tracker includes only bills that have been signed into law or are actively winding their way through the legislative process. This omits more than a dozen states that have introduced commercial litigation funding legislation in the past few years, only to see the bills die in committee. </small></div>
+
+<div style="padding:20px 0;border-bottom:1px solid #BFC9C9 !important;"><small><strong>Sources</strong>: Descriptions of laws drawn from the bills themselves; academic articles such as attorney Mark Behrens of Shook Hardy &amp; Bacon LLP&#39;s &quot;2025 Survey of State Laws Regulating Third-Party Litigation Funding&quot;; interviews with litigation funding executives, attorneys, lobbyists and politicians. </small></div>
+<div style="padding:20px 0;border-bottom:1px solid #BFC9C9 !important;">
+        <small>Email <a href="mailto:ryan.boysen@law360.com">Ryan Boysen</a> with tips on third-party litigation funding legislation around the United States.</small>
+
+<br />
+<br />
+<small>Graphics by Ben Jay.</small></div>
+</div>
+</div>
   
-    <script type="text/javascript" src="launch.js" defer></script>
+    <script type="text/javascript" src="main.js" defer></script>
   </div>
 
 
